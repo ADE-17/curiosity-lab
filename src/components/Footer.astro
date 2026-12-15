@@ -1,0 +1,48 @@
+---
+import { site } from '../config';
+
+const links = Object.entries(site.links).filter(([, href]) => href);
+---
+
+<footer>
+  <div class="wrap inner">
+    <div>
+      <div>{site.name} · {site.affiliation.join(' · ')}</div>
+      <div>{site.address}</div>
+    </div>
+    <div class="links">
+      {links.map(([label, href]) => <a href={href}>{label}</a>)}
+      {site.contactEmail && <a href={`mailto:${site.contactEmail}`}>Contact</a>}
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--pine);
+    color: var(--on-pine);
+    font-size: 14px;
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding-block: 40px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+
+  a {
+    color: var(--spring);
+  }
+
+  footer :focus-visible {
+    outline-color: var(--spring);
+  }
+</style>

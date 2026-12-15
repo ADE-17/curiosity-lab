@@ -1,0 +1,148 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import PhotoPile from './PhotoPile.astro';
+import { site } from '../config';
+import { personPhotos } from '../lib/images';
+import { initials, linkLabel } from '../lib/util';
+
+const [first, ...rest] = site.name.split(' ');
+const pi = (await getCollection('people')).find((p) => p.data.group === 'pi');
+const photo = pi ? personPhotos[pi.id] : undefined;
+const links = pi ? Object.entries(pi.data.links).slice(0, 3) : [];
+---
+
+<section class="wrap hero">
+  <div class="text">
+    <h1>
+      <span>{first}</span>
+      {rest.length > 0 && <span class="accent">{rest.join(' ')}</span>}
+    </h1>
+    <p class="affiliation">
+      {site.affiliation.map((line) => <span>{line}</span>)}
+    </p>
+    {
+      pi && (
+        <div class="pi">
+          {photo ? (
+            <Image src={photo} alt={`Portrait of ${pi.data.name}`} width={176} height={176} fit="cover" position="top" loading="eager" />
+          ) : (
+            <span class="placeholder">{initials(pi.data.name)}</span>
+          )}
+          <div>
+            <button type="button" class="pi-name" data-open-dialog={`person-${pi.id}`}>
+              {pi.data.name}
+            </button>
+            <div class="pi-role">{pi.data.role}</div>
+            {links.length > 0 && (
+              <div class="pi-links">
+                {links.map(([key, href]) => (
+                  <a href={href}>{linkLabel(key)}</a>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )
+    }
+  </div>
+  <PhotoPile />
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    align-items: center;
+    gap: 56px 64px;
+    padding-block: 48px 96px;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  h1 {
+    font-size: clamp(56px, 7.5vw, 96px);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  .accent {
+    color: var(--spring);
+  }
+
+  .affiliation {
+    color: var(--on-pine);
+    font-size: 17px;
+  }
+
+  .affiliation span {
+    display: block;
+  }
+
+  .pi {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-top: 28px;
+    border-top: 1px solid var(--pine-line);
+  }
+
+  .pi :global(img),
+  .pi .placeholder {
+    flex-shrink: 0;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .pi .placeholder {
+    background: var(--pine-2);
+    color: #9fc4b3;
+    font-family: var(--font-display);
+    font-size: 24px;
+  }
+
+  .pi-name {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+  }
+
+  .pi-name:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .pi-role {
+    color: var(--on-pine);
+    font-size: 15px;
+  }
+
+  .pi-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .pi-links a {
+    color: var(--spring);
+  }
+</style>

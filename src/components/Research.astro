@@ -1,0 +1,133 @@
+---
+import { getCollection } from 'astro:content';
+import { projectLogos } from '../lib/images';
+
+const themes = await getCollection('research');
+const projects = await getCollection('projects');
+---
+
+<section id="research" class="wrap research">
+  <h2 class="section-title">Research</h2>
+  <div class="themes">
+    {
+      themes.map((t) => (
+        <div class="theme">
+          <h3>{t.data.title}</h3>
+          <p class="muted">{t.data.keywords}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  {
+    projects.length > 0 && (
+      <div class="projects">
+        <h3>Projects</h3>
+        <ul>
+          {projects.map((p) => {
+            const logo = p.data.logo ? projectLogos[p.data.logo] : undefined;
+            const Tag = p.data.url ? 'a' : 'div';
+            return (
+              <li>
+                <Tag class="project" href={p.data.url}>
+                  {logo ? (
+                    <img src={logo.src} alt={`${p.data.name} logo`} loading="lazy" />
+                  ) : (
+                    <span class="placeholder">Logo</span>
+                  )}
+                  <span class="project-name">{p.data.name}</span>
+                  {p.data.funder && <span class="funder muted">{p.data.funder}</span>}
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .research {
+    padding-block: 80px 72px;
+  }
+
+  .themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+    gap: 8px 64px;
+  }
+
+  .theme {
+    padding: 18px 0 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .theme h3 {
+    margin-bottom: 4px;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+
+  .theme p {
+    font-size: 15px;
+  }
+
+  .projects {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px 64px;
+    margin-top: 20px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .projects h3 {
+    flex: 0 0 auto;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+
+  .projects ul {
+    display: flex;
+    flex: 1 1 420px;
+    flex-wrap: wrap;
+    gap: 28px 56px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--ink);
+  }
+
+  .project img,
+  .project .placeholder {
+    width: auto;
+    height: 52px;
+  }
+
+  .project .placeholder {
+    width: 132px;
+    border-radius: 6px;
+  }
+
+  .project-name {
+    font-weight: 600;
+  }
+
+  a.project .project-name {
+    color: var(--link);
+  }
+
+  .funder {
+    margin-top: -8px;
+    font-size: 14px;
+  }
+</style>

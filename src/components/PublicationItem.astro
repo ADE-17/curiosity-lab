@@ -1,0 +1,45 @@
+---
+interface Props {
+  title: string;
+  authors: string;
+  venue: string;
+  year: number;
+  url?: string;
+  code?: string;
+}
+const { title, authors, venue, year, url, code } = Astro.props;
+---
+
+<li>
+  <div class="title">{url ? <a href={url}>{title}</a> : title}</div>
+  <div class="meta">
+    {authors} · {venue} {year}
+    {code && <span> · <a href={code}>Code</a></span>}
+  </div>
+</li>
+
+<style>
+  li {
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .title {
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .title a {
+    color: var(--ink);
+  }
+
+  .title a:hover {
+    color: var(--link);
+  }
+
+  .meta {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>

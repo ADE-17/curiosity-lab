@@ -1,0 +1,359 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import { personPhotos } from '../lib/images';
+import { initials, linkLabel } from '../lib/util';
+
+const GROUP_ORDER = ['pi', 'postdoc', 'phd', 'staff', 'student'];
+const people = (await getCollection('people'))
+  .filter((p) => p.data.group !== 'alumni')
+  .sort(
+    (a, b) =>
+      GROUP_ORDER.indexOf(a.data.group) - GROUP_ORDER.indexOf(b.data.group) ||
+      a.data.order - b.data.order ||
+      a.data.name.localeCompare(b.data.name),
+  );
+
+const profiles = await Promise.all(
+  people.map(async (p) => ({ p, photo: personPhotos[p.id], Bio: (await render(p)).Content })),
+);
+---
+
+<section id="people" class="wrap people">
+  <h2 class="section-title">People</h2>
+  <div class="grid">
+    {
+      profiles.map(({ p, photo }) => (
+        <button type="button" class="person" data-open-dialog={`person-${p.id}`}>
+          {photo ? (
+            <Image src={photo} alt="" width={520} height={520} fit="cover" position="top" loading="lazy" />
+          ) : (
+            <span class="placeholder" aria-hidden="true">
+              {initials(p.data.name)}
+            </span>
+          )}
+          <span class="name">{p.data.name}</span>
+          <span class="role muted">{p.data.role}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    profiles.map(({ p, photo, Bio }) => (
+      <dialog class="profile" id={`person-${p.id}`} aria-labelledby={`person-${p.id}-name`}>
+        <div class="sheet">
+          <div class="head">
+            {photo ? (
+              <Image src={photo} alt={`Portrait of ${p.data.name}`} width={224} height={224} fit="cover" position="top" loading="lazy" />
+            ) : (
+              <span class="placeholder" aria-hidden="true">
+                {initials(p.data.name)}
+              </span>
+            )}
+            <div class="who">
+              <h3 id={`person-${p.id}-name`}>{p.data.name}</h3>
+              <div class="muted">
+                {p.data.role}
+                {p.data.pronouns && <span> · {p.data.pronouns}</span>}
+              </div>
+            </div>
+            <form method="dialog">
+              <button class="close" aria-label="Close">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M4 4l12 12M16 4L4 16" />
+                </svg>
+              </button>
+            </form>
+          </div>
+
+          {p.data.intro && <p class="intro">{p.data.intro}</p>}
+          {p.body && (
+            <div class="bio">
+              <Bio />
+            </div>
+          )}
+
+          <dl>
+            {p.data.interests.length > 0 && (
+              <div class="row">
+                <dt>Research interests</dt>
+                <dd>{p.data.interests.join(', ')}</dd>
+              </div>
+            )}
+            {p.data.collaboration && (
+              <div class="row">
+                <dt>Open to collaborate on</dt>
+                <dd>{p.data.collaboration}</dd>
+              </div>
+            )}
+            {p.data.outside && (
+              <div class="row">
+                <dt>Outside research</dt>
+                <dd>{p.data.outside}</dd>
+              </div>
+            )}
+            {(p.data.office || p.data.since) && (
+              <div class="row">
+                <dt>{p.data.office ? 'Office' : 'In the group since'}</dt>
+                <dd>
+                  {p.data.office}
+                  {p.data.office && p.data.since && ' · '}
+                  {p.data.since && (p.data.office ? `in the group since ${p.data.since}` : p.data.since)}
+                </dd>
+              </div>
+            )}
+            {(p.data.email || Object.keys(p.data.links).length > 0) && (
+              <div class="row">
+                <dt>Links</dt>
+                <dd class="links">
+                  {p.data.email && <a href={`mailto:${p.data.email}`}>{p.data.email}</a>}
+                  {Object.entries(p.data.links).map(([key, href]) => (
+                    <a href={href}>{linkLabel(key)}</a>
+                  ))}
+                </dd>
+              </div>
+            )}
+          </dl>
+        </div>
+      </dialog>
+    ))
+  }
+</section>
+
+<script>
+  const open = (id: string) => {
+    const dialog = document.getElementById(id);
+    if (dialog instanceof HTMLDialogElement && !dialog.open) {
+      dialog.showModal();
+      history.replaceState(null, '', `#${id}`);
+    }
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-open-dialog]').forEach((button) => {
+    button.addEventListener('click', () => open(button.dataset.openDialog!));
+  });
+
+  document.querySelectorAll<HTMLDialogElement>('dialog.profile').forEach((dialog) => {
+    // A click on the backdrop lands on the dialog element itself.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      history.replaceState(null, '', location.pathname + location.search);
+    });
+  });
+
+  // A link such as /#person-elodie-maignant opens that profile directly.
+  if (location.hash.startsWith('#person-')) open(location.hash.slice(1));
+</script>
+
+<style>
+  .people {
+    padding-bottom: 80px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+    gap: 36px 32px;
+  }
+
+  @media (max-width: 520px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 16px;
+    }
+  }
+
+  .person {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .person :global(img),
+  .person .placeholder {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .placeholder {
+    font-family: var(--font-display);
+    font-size: 40px;
+    letter-spacing: -0.02em;
+  }
+
+  .name {
+    margin-top: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .person:hover .name {
+    color: var(--link);
+  }
+
+  .role {
+    font-size: 14px;
+  }
+
+  dialog.profile {
+    box-sizing: border-box;
+    width: min(680px, calc(100vw - 32px));
+    max-height: min(88vh, 860px);
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 24px 64px rgba(14, 43, 34, 0.35);
+    overscroll-behavior: contain;
+  }
+
+  dialog.profile::backdrop {
+    background: rgba(14, 43, 34, 0.6);
+  }
+
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: clamp(22px, 5vw, 36px);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .head :global(img),
+  .head .placeholder {
+    flex-shrink: 0;
+    width: 112px;
+    height: 112px;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .head .placeholder {
+    font-size: 30px;
+  }
+
+  .who {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .who h3 {
+    font-size: 27px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .who .muted {
+    margin-top: 4px;
+  }
+
+  .head form {
+    align-self: flex-start;
+    margin: -10px -10px 0 0;
+  }
+
+  .close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .close:hover {
+    background: var(--tint);
+  }
+
+  .intro {
+    font-size: 17px;
+  }
+
+  .bio {
+    color: #33443c;
+    font-size: 15px;
+  }
+
+  .bio :global(p + p) {
+    margin-top: 0.8em;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .row:last-child {
+    padding-bottom: 0;
+  }
+
+  dt {
+    flex: 0 0 160px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  dd {
+    flex: 1 1 280px;
+    margin: 0;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 520px) {
+    .head {
+      gap: 16px;
+    }
+
+    .head :global(img),
+    .head .placeholder {
+      width: 84px;
+      height: 84px;
+    }
+
+    .who h3 {
+      font-size: 22px;
+    }
+
+    dt {
+      flex-basis: 100%;
+    }
+  }
+</style>

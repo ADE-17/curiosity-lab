@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Research from '../components/Research.astro';
+import People from '../components/People.astro';
+import News from '../components/News.astro';
+import SelectedPublications from '../components/SelectedPublications.astro';
+import Openings from '../components/Openings.astro';
+---
+
+<Base>
+  <Hero slot="hero" />
+  <Research />
+  <People />
+  <section class="wrap latest">
+    <News />
+    <SelectedPublications />
+  </section>
+  <Openings />
+</Base>
+
+<style>
+  .latest {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+    align-items: start;
+    gap: 48px 64px;
+    padding-bottom: 80px;
+  }
+</style>

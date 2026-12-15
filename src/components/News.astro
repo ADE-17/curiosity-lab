@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import { inlineLinks, monthYear } from '../lib/util';
+
+// How many items are visible before the list scrolls.
+const VISIBLE = 5;
+const items = (await getCollection('news')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+<div id="news">
+  <h2 class="section-title small">News</h2>
+  <ul class="news" data-visible={VISIBLE} tabindex={items.length > VISIBLE ? 0 : undefined} aria-label="News, newest first">
+    {
+      items.map((n) => (
+        <li>
+          <time datetime={n.data.date}>{monthYear(n.data.date)}</time>
+          <span set:html={inlineLinks(n.data.text)} />
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  // Size the list so exactly the first N items show; the rest scroll.
+  const fit = (list: HTMLElement) => {
+    const visible = Number(list.dataset.visible);
+    const rows = Array.from(list.children) as HTMLElement[];
+    if (rows.length <= visible) {
+      list.style.maxHeight = '';
+      return;
+    }
+    const height = rows.slice(0, visible).reduce((sum, row) => sum + row.offsetHeight, 0);
+    list.style.maxHeight = `${height}px`;
+    mark(list);
+  };
+
+  // Fade the bottom edge while there is more to scroll to.
+  const mark = (list: HTMLElement) => {
+    list.classList.toggle('more-below', list.scrollTop + list.clientHeight < list.scrollHeight - 2);
+  };
+
+  document.querySelectorAll<HTMLElement>('ul.news').forEach((list) => {
+    fit(list);
+    list.addEventListener('scroll', () => mark(list), { passive: true });
+    new ResizeObserver(() => fit(list)).observe(list);
+    document.fonts?.ready.then(() => fit(list));
+  });
+</script>
+
+<style>
+  .news {
+    margin: 0;
+    padding: 0;
+    /* Fallback until the script has measured the rows. */
+    max-height: 30rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: #b9cdc2 transparent;
+  }
+
+  .news.more-below {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+  }
+
+  li {
+    display: flex;
+    gap: 20px;
+    padding: 16px 12px 16px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  time {
+    flex: 0 0 84px;
+    padding-top: 2px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>

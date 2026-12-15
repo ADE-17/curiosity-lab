@@ -1,0 +1,13 @@
+# logo: file name without extension in src/assets/projects/ (svg, png, jpg or webp).
+# Until a logo file exists, a placeholder is shown.
+- name: TRUSTMIND
+  url: https://trustmindproject.github.io/
+  logo: trustmind
+  funder: Lundbeck Foundation
+- name: DECONET
+  url: https://villumfonden.dk/en/projekt/decoding-coordination-biological-networks-deconet
+  logo: deconet
+  funder: Villum Fonden
+- name: EASE
+  logo: ease
+  funder: Independent Research Fund Denmark

@@ -1,0 +1,26 @@
+# Items are sorted by date, newest first. The home page shows five and scrolls for the rest.
+# date is "YYYY-MM" in quotes. Links: [label](https://...)
+- date: "2026-10"
+  text: Benjamin Laine Jønch Jürgensen starts his PhD studies in the group.
+- date: "2026-09"
+  text: "[Towards Fairness under Label Bias in Image Segmentation](https://arxiv.org/abs/2605.06891) is accepted at NeurIPS 2026."
+- date: "2026-09"
+  text: "At the [FAIMI workshop](https://faimi-workshop.github.io/2026-miccai/) at MICCAI 2026, Aasa Feragen gives the keynote and [Intersectional Disentangling of Temporal and Acquisition Bias in Fetal Ultrasound](https://arxiv.org/abs/2605.02942) receives the Best Poster Award."
+- date: "2026-08"
+  text: "[Measuring What VLMs Don't Say](https://arxiv.org/abs/2603.01625) is accepted at MICCAI 2026."
+- date: "2026-04"
+  text: "New preprint: [VeloTree: Inferring single-cell trajectories from RNA velocity fields with varifold distances](https://arxiv.org/abs/2604.02380). The code is on [GitHub](https://github.com/elodiemaignant/VeloTree)."
+- date: "2026-03"
+  text: Elodie Maignant joins the group as a postdoctoral researcher on the DECONET project.
+- date: "2026-02"
+  text: Christopher Boland joins the group as a postdoctoral researcher.
+- date: "2026-01"
+  text: "[Investigating Label Bias and Representational Sources of Age-Related Disparities in Medical Segmentation](https://arxiv.org/abs/2511.00477) is accepted as an oral at ISBI 2026."
+- date: "2025-12"
+  text: "EurIPS 2025 takes place in Copenhagen, with Aasa Feragen as general co-chair."
+- date: "2025-09"
+  text: Aditya Parikh joins the group as a PhD student.
+- date: "2025-05"
+  text: Benjamin Laine Jønch Jürgensen joins the group as a research assistant on the TRUSTMIND project.
+- date: "2025-01"
+  text: "[TRUSTMIND](https://trustmindproject.github.io/post/grant_announcement) receives DKK 20 million from the Lundbeck Foundation."

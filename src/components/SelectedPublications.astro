@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import PublicationItem from './PublicationItem.astro';
+import { url } from '../lib/util';
+
+const selected = (await getCollection('publications'))
+  .filter((p) => p.data.selected)
+  .sort((a, b) => b.data.year - a.data.year);
+---
+
+<div id="publications">
+  <h2 class="section-title small">Selected publications</h2>
+  <ul>
+    {selected.map((p) => <PublicationItem {...p.data} />)}
+  </ul>
+  <a class="more" href={url('/publications/')}>All publications →</a>
+</div>
+
+<style>
+  ul {
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+  }
+</style>

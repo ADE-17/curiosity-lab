@@ -1,0 +1,72 @@
+# selected: true shows the paper on the home page.
+- title: "Towards Fairness under Label Bias in Image Segmentation: Impact, Measurement and Mitigation"
+  authors: Aditya Parikh, Stella Frank, Sneha Das, Aasa Feragen
+  venue: NeurIPS
+  year: 2026
+  url: https://arxiv.org/abs/2605.06891
+  selected: true
+- title: "Measuring What VLMs Don't Say: Validation Metrics Hide Clinical Terminology Erasure in Radiology Report Generation"
+  authors: Aditya Parikh, Aasa Feragen, Sneha Das, Stella Frank
+  venue: MICCAI
+  year: 2026
+  url: https://arxiv.org/abs/2603.01625
+- title: Intersectional Disentangling of Temporal and Acquisition Bias in Fetal Ultrasound
+  authors: Aya Elgebaly, Joris Fournel, Benjamin Laine Jønch Jürgensen, Kamil Mikolaj, Anders Christensen, Martin Tolsgaard, Claes Ladefoged, Aasa Feragen
+  venue: FAIMI workshop at MICCAI
+  year: 2026
+  url: https://arxiv.org/abs/2605.02942
+  selected: true
+- title: "VeloTree: Inferring single-cell trajectories from RNA velocity fields with varifold distances"
+  authors: Elodie Maignant, Tim Conrad, Christoph von Tycowicz
+  venue: arXiv preprint
+  year: 2026
+  url: https://arxiv.org/abs/2604.02380
+  code: https://github.com/elodiemaignant/VeloTree
+  selected: true
+- title: "Is invariance all you need for algorithmic fairness? Removing demographic information can create new bias"
+  authors: Aditya Parikh, Eike Petersen, Stella Frank, Enzo Ferrante, Melanie Ganz, Aasa Feragen
+  venue: arXiv preprint
+  year: 2026
+  url: https://arxiv.org/abs/2609.32004
+- title: Investigating Label Bias and Representational Sources of Age-Related Disparities in Medical Segmentation
+  authors: Aditya Parikh, Sneha Das, Aasa Feragen
+  venue: IEEE ISBI
+  year: 2026
+  url: https://arxiv.org/abs/2511.00477
+- title: "False Confidence: Automated Labels Confound Fairness Audits in Cervical Spine Segmentation"
+  authors: Linus Juni, Aasa Feragen, Aditya Parikh
+  venue: FAIMI workshop at MICCAI
+  year: 2026
+  url: https://arxiv.org/abs/2607.07852
+- title: "SEG4SEG: Identifying Systematic Failure Modes in Segmentation by Subgroup Discovery Methods"
+  authors: N. Weng, E. Petersen, A. Bissoto, S. Sun, L. M. Koch, A. Feragen, S. Bigdeli, C. F. Baumgartner
+  venue: MIDL
+  year: 2026
+  url: https://proceedings.mlr.press/v315/weng26a.html
+- title: Preventing shortcut learning in medical image analysis through intermediate layer knowledge distillation from specialist teachers
+  authors: Christopher Boland, Sotirios A. Tsaftaris, Sonia Dahdouh
+  venue: Machine Learning for Biomedical Imaging (MELBA)
+  year: 2025
+  url: https://doi.org/10.59275/j.melba.2025-8888
+  selected: true
+- title: "General Methods Make Great Domain-specific Foundation Models: A Case-study on Fetal Ultrasound"
+  authors: Jakob Ambsdorf, Asbjørn Munk, Sebastian Llambias, Anders Nymark Christensen, Kamil Mikolaj, Randall Balestriero, Martin Tolsgaard, Aasa Feragen, Mads Nielsen
+  venue: MICCAI
+  year: 2025
+  url: https://arxiv.org/abs/2506.19552
+- title: "Who Does Your Algorithm Fail? Investigating Age and Ethnic Bias in the MAMA-MIA Dataset"
+  authors: Aditya Parikh, Sneha Das, Aasa Feragen
+  venue: MedEurIPS workshop
+  year: 2025
+  url: https://arxiv.org/abs/2510.27421
+- title: Barycentric subspace analysis of network-valued data
+  authors: Elodie Maignant, Xavier Pennec, Alain Trouvé, Anna Calissano
+  venue: arXiv preprint
+  year: 2025
+  url: https://arxiv.org/abs/2507.23559
+- title: Riemannian locally linear embedding with application to Kendall shape spaces
+  authors: Elodie Maignant, Alain Trouvé, Xavier Pennec
+  venue: Geometric Science of Information (GSI)
+  year: 2023
+  url: https://doi.org/10.1007/978-3-031-38271-0_2
+  code: https://github.com/elodiemaignant/Riemannian-LLE

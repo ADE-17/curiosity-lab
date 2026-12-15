@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import { site } from '../config';
+
+const openings = await getCollection('openings');
+---
+
+<section id="openings" class="wrap openings">
+  <h2 class="section-title small">Openings</h2>
+  <div class="list">
+    {
+      openings.map((o) => (
+        <div class="row">
+          <div class="title">{o.data.url ? <a href={o.data.url}>{o.data.title}</a> : o.data.title}</div>
+          {o.data.deadline && <div class="muted deadline">Deadline: {o.data.deadline}</div>}
+        </div>
+      ))
+    }
+    {openings.length === 0 && <div class="row muted">No open positions at the moment.</div>}
+    {
+      site.contactEmail && (
+        <div class="row">
+          <a class="more" href={`mailto:${site.contactEmail}`}>
+            Contact →
+          </a>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .openings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 64px;
+    padding-block: 40px 88px;
+  }
+
+  .openings::before {
+    content: '';
+    flex: 0 0 100%;
+    margin-bottom: 20px;
+    border-top: 1px solid var(--ink);
+  }
+
+  h2 {
+    flex: 1 1 300px;
+    margin-bottom: 0;
+  }
+
+  .list {
+    display: flex;
+    flex: 2 1 420px;
+    flex-direction: column;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .row:first-child {
+    padding-top: 4px;
+    border-top: 0;
+  }
+
+  .title {
+    font-weight: 600;
+  }
+
+  .deadline {
+    font-size: 14px;
+  }
+</style>
