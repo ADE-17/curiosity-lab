@@ -1,31 +1,49 @@
 ---
 import { Image } from 'astro:assets';
-import { groupPhotos } from '../lib/images';
-import { site } from '../config';
+import { getCollection } from 'astro:content';
+import { galleryPhotos } from '../lib/images';
 
 // Position (% of the pile), width (%) and tilt of each print.
-const prints = [
-  { left: 1, top: 5, width: 54, tilt: -6 },
-  { left: 45, top: 0, width: 50, tilt: 5 },
-  { left: 8, top: 47, width: 48, tilt: 4 },
-  { left: 48, top: 43, width: 50, tilt: -4 },
+const slots = [
+  { left: 1, top: 4, width: 53, tilt: -6 },
+  { left: 44, top: 0, width: 50, tilt: 5 },
+  { left: 7, top: 50, width: 48, tilt: 4 },
+  { left: 47, top: 46, width: 50, tilt: -4 },
 ];
+// A portrait print is this fraction of the slot's width, centred in it.
+const PORTRAIT = 0.68;
+
+const landing = (await getCollection('gallery'))
+  .filter((g) => g.data.landing && galleryPhotos[g.data.image])
+  .slice(0, slots.length);
+
+const prints = slots.map((slot, i) => {
+  const entry = landing[i];
+  const photo = entry ? galleryPhotos[entry.data.image] : undefined;
+  // A portrait photo becomes a narrower, upright print that lies on top.
+  const portrait = photo ? photo.height > photo.width : false;
+  const width = portrait ? slot.width * PORTRAIT : slot.width;
+  const left = slot.left + (slot.width - width) / 2;
+  return { slot, entry, photo, portrait, width, left };
+});
 ---
 
 <div class="pile">
   {
-    prints.map((p, i) => (
-      <div
-        class="print"
-        style={`left:${p.left}%;top:${p.top}%;width:${p.width}%;--tilt:${p.tilt}deg`}
+    prints.map(({ slot, entry, photo, portrait, width, left }, i) => (
+      <figure
+        class:list={['print', { portrait }]}
+        style={`left:${left}%;top:${slot.top}%;width:${width}%;--tilt:${slot.tilt}deg`}
       >
-        {groupPhotos[i] ? (
+        {photo && entry ? (
           <Image
-            src={groupPhotos[i]}
-            alt={`${site.name} group photo ${i + 1}`}
-            width={640}
-            height={480}
+            src={photo}
+            alt={entry.data.caption}
+            title={entry.data.caption}
+            width={portrait ? 540 : 720}
+            height={portrait ? 720 : 540}
             fit="cover"
+            position={entry.data.focus}
             loading="eager"
           />
         ) : (
@@ -38,7 +56,7 @@ const prints = [
             Group photo {i + 1}
           </div>
         )}
-      </div>
+      </figure>
     ))
   }
 </div>
@@ -53,6 +71,7 @@ const prints = [
   .print {
     position: absolute;
     box-sizing: border-box;
+    margin: 0;
     padding: 10px;
     background: #fff;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
@@ -60,6 +79,10 @@ const prints = [
     transition:
       transform 0.25s ease,
       box-shadow 0.25s ease;
+  }
+
+  .print.portrait {
+    z-index: 1;
   }
 
   .print:hover {
@@ -76,8 +99,18 @@ const prints = [
     object-fit: cover;
   }
 
+  .print.portrait :global(img) {
+    aspect-ratio: 3 / 4;
+  }
+
   .placeholder {
     background: #dce8e1;
     color: #4f6058;
+  }
+
+  @media (max-width: 520px) {
+    .print {
+      padding: 6px;
+    }
   }
 </style>

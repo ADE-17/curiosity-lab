@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import ScrollList from './ScrollList.astro';
+
+const alumni = await getCollection('alumni');
+---
+
+{
+  alumni.length > 0 && (
+    <section id="alumni" class="wrap alumni">
+      <h3>Alumni</h3>
+      <div class="list">
+        <ScrollList visible={3} count={alumni.length} label="Former members of the group">
+          {alumni.map((a) => (
+            <li>
+              <span class="name">{a.data.url ? <a href={a.data.url}>{a.data.name}</a> : a.data.name}</span>
+              <span class="role">{a.data.role}</span>
+              <span class="period">{a.data.period}</span>
+            </li>
+          ))}
+        </ScrollList>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .alumni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 64px;
+    padding-bottom: 36px;
+  }
+
+  .alumni::before {
+    content: '';
+    flex: 0 0 100%;
+    margin-bottom: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  h3 {
+    flex: 1 1 300px;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+
+  .list {
+    flex: 2 1 420px;
+    min-width: 0;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(88px, 2fr);
+    gap: 4px 20px;
+    padding: 9px 12px 9px 0;
+    border-top: 1px solid var(--line);
+    font-size: 14.5px;
+  }
+
+  li:first-child {
+    border-top: 0;
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  .name a {
+    color: inherit;
+  }
+
+  .name a:hover {
+    color: var(--link);
+  }
+
+  .role,
+  .period {
+    color: var(--muted);
+  }
+
+  .period {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 520px) {
+    li {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .role {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .period {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+</style>

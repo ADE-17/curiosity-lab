@@ -1,0 +1,58 @@
+---
+// A list that shows the first `visible` items and scrolls for the rest.
+interface Props {
+  visible: number;
+  count: number;
+  label: string;
+}
+const { visible, count, label } = Astro.props;
+---
+
+<ul class="scroll-list" data-visible={visible} tabindex={count > visible ? 0 : undefined} aria-label={label}>
+  <slot />
+</ul>
+
+<script>
+  // Fade the bottom edge while there is more to scroll to.
+  const mark = (list: HTMLElement) => {
+    list.classList.toggle('more-below', list.scrollTop + list.clientHeight < list.scrollHeight - 2);
+  };
+
+  // Size the list so exactly the first N items show.
+  const fit = (list: HTMLElement) => {
+    const visible = Number(list.dataset.visible);
+    const rows = Array.from(list.children) as HTMLElement[];
+    if (rows.length <= visible) {
+      list.style.maxHeight = 'none';
+      return;
+    }
+    const height = rows.slice(0, visible).reduce((sum, row) => sum + row.offsetHeight, 0);
+    list.style.maxHeight = `${height}px`;
+    mark(list);
+  };
+
+  document.querySelectorAll<HTMLElement>('ul.scroll-list').forEach((list) => {
+    fit(list);
+    list.addEventListener('scroll', () => mark(list), { passive: true });
+    new ResizeObserver(() => fit(list)).observe(list);
+    document.fonts?.ready.then(() => fit(list));
+  });
+</script>
+
+<style>
+  .scroll-list {
+    margin: 0;
+    padding: 0;
+    /* Fallback until the script has measured the rows. */
+    max-height: 30rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: #b9cdc2 transparent;
+  }
+
+  .scroll-list.more-below {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent);
+  }
+</style>

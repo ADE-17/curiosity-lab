@@ -78,4 +78,24 @@ const openings = defineCollection({
   }),
 });
 
-export const collections = { people, news, publications, projects, research, openings };
+const gallery = defineCollection({
+  loader: file('src/content/gallery.yaml', { parser: list }),
+  schema: z.object({
+    image: z.string(),
+    caption: z.string(),
+    landing: z.boolean().default(false),
+    focus: z.enum(['top', 'center', 'bottom']).default('center'),
+  }),
+});
+
+const alumni = defineCollection({
+  loader: file('src/content/alumni.yaml', { parser: list }),
+  schema: z.object({
+    name: z.string(),
+    role: z.string(),
+    period: z.coerce.string().optional(),
+    url: z.string().optional(),
+  }),
+});
+
+export const collections = { people, news, publications, projects, research, openings, gallery, alumni };

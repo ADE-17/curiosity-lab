@@ -16,7 +16,8 @@ npm run build    # output in dist/
 |---|---|
 | A person | `src/content/people/<id>.md` (copy an existing file) |
 | A person's photo | `src/assets/people/<id>.jpg`, same `<id>` as the profile file |
-| Group photos on the home page | `src/assets/group/` (the first four files, by name) |
+| Former members | `src/content/alumni.yaml` |
+| Photo gallery | `src/content/gallery.yaml` + photo in `src/assets/gallery/`; `landing: true` puts a photo in the home page pile (first four) |
 | News | `src/content/news.yaml` |
 | Publications | `src/content/publications.yaml` (`selected: true` shows on the home page) |
 | Research themes | `src/content/research.yaml` |

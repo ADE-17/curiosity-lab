@@ -1,0 +1,27 @@
+# Photo gallery (opens from the button under People). Order here is the order shown.
+# image: file name without extension in src/assets/gallery/
+# landing: true puts the photo in the pile on the home page (first four).
+# focus: which part to keep when the landing print crops the photo (top, center, bottom).
+- image: christmas-dinner
+  caption: Christmas Dinner - 16th Dec
+  landing: true
+  focus: bottom
+- image: miccai-strasbourg
+  caption: MICCAI Strasbourg - 1st Oct
+  landing: true
+- image: summer-school
+  caption: DTU Compute Summer School
+- image: pot-luck
+  caption: Pot Luck
+  landing: true
+- image: faimi-workshop
+  caption: Team at FAIMI workshop
+- image: pizer-visit
+  caption: Stephen M. Pizer visited our group
+- image: joris-farewell
+  caption: Joris (postdoc) farewell
+  landing: true
+- image: phd-defence-andrea
+  caption: PhD defence of Andrea
+- image: eurips-keynote
+  caption: Aasa Keynote at EurIPS workshop 2025

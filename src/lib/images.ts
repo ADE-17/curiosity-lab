@@ -17,8 +17,7 @@ export const projectLogos = byName(
   import.meta.glob<Mod>('../assets/projects/*.{svg,png,jpg,jpeg,webp}', { eager: true }),
 );
 
-/** src/assets/group/*: the first four, in file-name order, appear on the home page. */
-const groupFiles = import.meta.glob<Mod>('../assets/group/*.{jpg,jpeg,png,webp}', { eager: true });
-export const groupPhotos = Object.keys(groupFiles)
-  .sort()
-  .map((path) => groupFiles[path].default);
+/** src/assets/gallery/<image name>.jpg|png|webp */
+export const galleryPhotos = byName(
+  import.meta.glob<Mod>('../assets/gallery/*.{jpg,jpeg,png,webp}', { eager: true }),
+);
