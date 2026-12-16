@@ -72,13 +72,13 @@ img {
 }
 
 .section-title {
-  margin-bottom: 28px;
+  margin-bottom: 22px;
   font-size: 36px;
   letter-spacing: -0.02em;
 }
 
 .section-title.small {
-  margin-bottom: 20px;
+  margin-bottom: 14px;
   font-size: 28px;
 }
 
@@ -132,5 +132,6 @@ a.sr-only:focus {
 
   * {
     transition: none !important;
+    animation: none !important;
   }
 }

@@ -20,7 +20,10 @@ const profiles = await Promise.all(
 ---
 
 <section id="people" class="wrap people">
-  <h2 class="section-title">People</h2>
+  <div class="heading">
+    <h2 class="section-title">People</h2>
+    <p class="hint muted">Click on a person to see their details.</p>
+  </div>
   <div class="grid">
     {
       profiles.map(({ p, photo }) => (
@@ -150,13 +153,29 @@ const profiles = await Promise.all(
 
 <style>
   .people {
-    padding-bottom: 40px;
+    padding-bottom: 32px;
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 20px;
+    margin-bottom: 22px;
+  }
+
+  .heading h2 {
+    margin-bottom: 0;
+  }
+
+  .hint {
+    font-size: 14px;
   }
 
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(124px, 100%), 1fr));
-    gap: 32px 28px;
+    gap: 24px 24px;
   }
 
   @media (max-width: 520px) {

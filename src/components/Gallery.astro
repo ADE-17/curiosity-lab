@@ -18,20 +18,12 @@ const photos = (await getCollection('gallery'))
 {
   photos.length > 0 && (
     <section id="gallery" class="wrap gallery">
-      <details>
-        <summary>
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="5" width="18" height="14" rx="1.5" />
-            <circle cx="9" cy="10" r="1.6" />
-            <path d="M4 17l5-4 3.5 2.5L16 12l4 4" />
-          </svg>
-          Photo gallery
-          <svg class="chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 5l4 4 4-4" />
-          </svg>
-        </summary>
+      <div class="head">
+        <h3>Photo gallery</h3>
+        <button type="button" class="pause" data-pause aria-pressed="false">Pause</button>
+      </div>
 
-        <div class="strip" data-autoscroll={SPEED} tabindex="0" role="group" aria-label="Photo gallery">
+      <div class="strip" data-autoscroll={SPEED} tabindex="0" role="group" aria-label="Photo gallery">
           <ul>
             {
               // The set is rendered twice so the scroll can loop without a jump.
@@ -47,9 +39,7 @@ const photos = (await getCollection('gallery'))
               )
             }
           </ul>
-        </div>
-        <button type="button" class="pause" data-pause aria-pressed="false">Pause</button>
-      </details>
+      </div>
     </section>
   )
 }
@@ -57,8 +47,7 @@ const photos = (await getCollection('gallery'))
 <script>
   document.querySelectorAll<HTMLElement>('[data-autoscroll]').forEach((strip) => {
     const speed = Number(strip.dataset.autoscroll);
-    const details = strip.closest('details');
-    const button = details?.querySelector<HTMLButtonElement>('[data-pause]');
+    const button = strip.closest('section')?.querySelector<HTMLButtonElement>('[data-pause]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     let paused = reducedMotion.matches; // set by the Pause button
@@ -66,6 +55,7 @@ const photos = (await getCollection('gallery'))
     let position = 0;
     let last = 0;
     let frame = 0;
+    let visible = false; // the strip is on screen
 
     const label = () => {
       if (!button) return;
@@ -88,12 +78,17 @@ const photos = (await getCollection('gallery'))
       frame = requestAnimationFrame(step);
     };
 
-    const start = () => {
+    // Only run while the strip is on screen.
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting === visible) return;
+      visible = entry.isIntersecting;
       cancelAnimationFrame(frame);
-      last = 0;
-      position = strip.scrollLeft;
-      frame = requestAnimationFrame(step);
-    };
+      if (visible) {
+        last = 0;
+        position = strip.scrollLeft;
+        frame = requestAnimationFrame(step);
+      }
+    }).observe(strip);
 
     strip.addEventListener('pointerenter', () => (held = true));
     strip.addEventListener('pointerleave', () => (held = false));
@@ -105,55 +100,32 @@ const photos = (await getCollection('gallery'))
       label();
     });
 
-    details?.addEventListener('toggle', () => {
-      if (details.open) start();
-      else cancelAnimationFrame(frame);
-    });
-
     label();
-    if (!details || details.open) start();
   });
 </script>
 
 <style>
   .gallery {
-    padding-bottom: 80px;
+    padding-bottom: 60px;
   }
 
-  summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 20px;
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    font-size: 15px;
-    font-weight: 500;
-    list-style: none;
-    cursor: pointer;
-    user-select: none;
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
   }
 
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  summary:hover {
-    background: var(--ink);
-    color: #fff;
-  }
-
-  .chevron {
-    transition: transform 0.2s ease;
-  }
-
-  details[open] .chevron {
-    transform: rotate(180deg);
+  h3 {
+    font-size: 22px;
+    letter-spacing: -0.01em;
   }
 
   .strip {
     --photo-height: 260px;
-    margin-top: 28px;
+    margin-top: 16px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
@@ -200,7 +172,6 @@ const photos = (await getCollection('gallery'))
   }
 
   .pause {
-    margin-top: 14px;
     padding: 4px 0;
     border: 0;
     background: none;
