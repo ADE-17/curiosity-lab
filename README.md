@@ -28,6 +28,16 @@ npm run build    # output in dist/
 
 A missing photo or logo shows a placeholder. Set `group: alumni` in a profile to take a person off the home page.
 
+## Update with an AI agent
+
+[AGENTS.md](AGENTS.md) tells a coding agent (Claude Code, Codex, Cursor, Copilot) how to update this site. Paste this into your agent and fill in the last line:
+
+```text
+Clone https://github.com/ADE-17/curiosity-lab, read AGENTS.md and follow it.
+Then make this change on a new branch and open a pull request:
+<what you want changed, e.g. "add this paper to publications: ...">
+```
+
 ## Deploy
 
 Pushing to `main` builds and publishes through `.github/workflows/deploy.yml` (GitHub Pages, source set to "GitHub Actions"). For a custom domain, add `public/CNAME` and set `SITE_URL` and `BASE_PATH` in the workflow.
